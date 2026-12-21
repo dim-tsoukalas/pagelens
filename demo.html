@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PageLens · Citation lab</title>
+<style>
+body{background:#f1f5f2;color:#12383a;margin:7vh auto;width:min(90vw,740px);font:16px/1.6 system-ui}
+small{font-weight:bold;letter-spacing:.13em;color:#007662}h1{font-size:clamp(28px,5vw,44px);line-height:1.15;letter-spacing:-.04em}
+section{padding:22px 26px;background:white;border-radius:16px;font:21px/1.85 Georgia,serif;border:1px solid #dbe5e1}
+button{border:none;background:#006859;border-radius:30px;font-weight:bold;color:white;padding:7px 11px;cursor:pointer}
+button:hover{background:#0e3938}details{margin-top:24px}summary{cursor:pointer;font-weight:bold}source-viewer{display:block;color:#456264;font-size:14px}
+</style>
+<small>PAGELENS &nbsp; / &nbsp; OFFLINE EXPERIMENT</small>
+<h1>Where did that claim come from?</h1>
+<p>Click a numbered citation. Tests page estimation (1), repeated wording (2), missing passage (3), and a cross-paragraph citation (4).</p>
+<section>With light traffic, median delay dropped by 11 ms. <button class="citation-marker" aria-label="1 · 1-s2.0-S1389128622004911-main.pdf" data-i="0">1</button>
+The team repeated the same test. <button class="citation-marker" aria-label="2 · Repeated wording" data-i="1">2</button>
+The network performed better under every load. <button class="citation-marker" aria-label="3 · Unsupported example" data-i="2">3</button>
+Results changed noticeably between light and heavy load. <button class="citation-marker" aria-label="4 · Cross-paragraph quote" data-i="3">4</button></section>
+<p class="citation-tooltip-text"></p>
+<details open><summary>Extracted source · synthetic study</summary><source-viewer></source-viewer></details>
+<script src="engine.js"></script><script src="demo.js"></script><script src="content.js"></script></html>

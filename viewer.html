@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PageLens PDF Viewer</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:13px/1.4 system-ui;background:#eef3f2;color:#153538;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+  header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#fff;border-bottom:1px solid #d6e0df;flex:none}
+  .status{font-weight:600;color:#006557;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nav{display:flex;align-items:center;gap:6px;flex:none}
+  button{border:1px solid #c4d6d3;background:#f4f8f7;color:#154845;border-radius:6px;padding:4px 10px;font:600 12px system-ui;cursor:pointer}
+  button:hover:not(:disabled){background:#e4efec}
+  button:disabled{opacity:.45;cursor:default}
+  main{flex:1;overflow:auto;padding:12px;display:flex;justify-content:center;align-items:flex-start}
+  .page-wrap{position:relative;background:#fff;box-shadow:0 4px 20px #102f3822;border-radius:4px;overflow:hidden}
+  canvas{display:block;max-width:100%;height:auto}
+  .highlights{position:absolute;inset:0;pointer-events:none}
+  .hl{position:absolute;background:rgba(255,221,64,0.45);border-radius:2px;box-shadow:0 0 0 1px rgba(217,158,0,0.45)}
+  .empty{padding:36px 16px;text-align:center;color:#496567}
+</style>
+</head>
+<body>
+  <header>
+    <div id="status" class="status">Loading PDF…</div>
+    <div class="nav">
+      <button id="prev" disabled>← Prev</button>
+      <span id="pageLabel">–</span>
+      <button id="next" disabled>Next →</button>
+    </div>
+  </header>
+  <main id="stage">
+    <div id="empty" class="empty">Preparing document…</div>
+    <div id="wrap" class="page-wrap" hidden>
+      <canvas id="canvas"></canvas>
+      <div id="highlights" class="highlights"></div>
+    </div>
+  </main>
+  <script src="pdf_matcher.js"></script>
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>

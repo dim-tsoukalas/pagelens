@@ -1,0 +1,10 @@
+# Copyrighted / local test PDFs (never commit!)
+paper/
+
+# Local environments and temporary files
+.venv/
+__pycache__/
+*.pyc
+*.tmp.html
+.DS_Store
+*.zip

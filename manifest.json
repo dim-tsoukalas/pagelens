@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "PageLens Lab",
+  "description": "Preview NotebookLM citations on the original PDF page, verify numbers, and copy BibTeX.",
+  "version": "0.6.0",
+  "action": {"default_title": "Open the PageLens demo"},
+  "background": {"service_worker": "worker.js"},
+  "host_permissions": [
+    "https://api.crossref.org/*",
+    "https://api.openalex.org/*",
+    "https://export.arxiv.org/*",
+    "https://arxiv.org/*"
+  ],
+  "web_accessible_resources": [{
+    "resources": [
+      "viewer.html",
+      "viewer.js",
+      "pdf_matcher.js",
+      "vendor/pdfjs/*"
+    ],
+    "matches": ["https://notebooklm.google.com/*", "https://notebook.google.com/*"]
+  }],
+  "content_scripts": [{
+    "matches": ["https://notebooklm.google.com/*", "https://notebook.google.com/*"],
+    "js": ["engine.js", "content.js"]
+  }]
+}
