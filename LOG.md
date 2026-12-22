@@ -153,4 +153,10 @@ To maximize learning within a 4-week, 10–15 hr/week budget (~40–60 hrs total
   - Added automatic arXiv OA PDF rendering via `worker.js` `fetch-pdf` when no local PDF is linked.
   - Stripped `"Thoughts expand_more"` prefix from Gemini AI context extraction.
 - **Verification:** Passed 6/6 real-PDF matcher benchmark, 19/19 engine+worker tests, 4/4 demo E2E tests, and live `viewer.html` iframe E2E test (`canvasW: 752, canvasH: 1006, highlightDivs: 8, Page 6 of 8`).
-- **Next action:** Reload extension in Chrome, click a citation on the IEEE or Elsevier notebook, click **Link PDF Folder** → pick `/home/dt/Documents/PageLens/paper`, and verify the highlighted PDF page live!
+### 2026-12-21 — v1.0.0 Chrome Web Store Release Package Ready
+- **Icons:** Generated anti-aliased `icons/icon16.png`, `icons/icon48.png`, and `icons/icon128.png` matching PageLens's emerald/yellow palette and wired them into `manifest.json` (`1.0.0`, name `"PageLens"`).
+- **End-user UI polish:** Hid `Copy E1 JSON` and `Diagnostics` by default in `content.js` (still 1 click away by clicking the small `PAGELENS / SOURCE EVIDENCE` header) and simplified the footer copy.
+- **Docs & privacy:** Updated `README.md` for v1.0.0 and added `PRIVACY.md` for Chrome Web Store disclosure.
+- **Release ZIP:** Built `pagelens-1.0.0.zip` (524 KB, 14 extension-only files—excludes `paper/`, `research/`, `LOG.md`, `test.cjs`, and `.git/`).
+- **Verification:** Passed `19/19` unit/worker checks and `4/4` demo E2E checks (confirming dev controls are hidden by default and toggle open cleanly).
+- **Next action:** Commit and push v1.0.0 changes to GitHub, then upload `pagelens-1.0.0.zip` to the Chrome Web Store Developer Dashboard.

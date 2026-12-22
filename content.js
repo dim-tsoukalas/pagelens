@@ -272,7 +272,9 @@
     x.setAttribute('aria-label', 'Close');
     x.onclick = close;
 
-    add('small', 'PAGELENS   /   SOURCE EVIDENCE');
+    const brand = add('small', 'PAGELENS   /   SOURCE EVIDENCE');
+    brand.style.cursor = 'pointer';
+    brand.title = 'Click to toggle developer diagnostics';
     const headingText = r.page
       ? (r.endPage && r.endPage !== r.page ? `Estimated pages ${r.page}–${r.endPage}` : `Estimated page ${r.page}`)
       : 'Source passage';
@@ -505,11 +507,12 @@
           ? 'No reliable running headers in extracted text.'
           : 'No unique match in the rendered source.';
 
-    const spanNote = r.matchMode === 'multi-block' ? ` • spans ${r.endIndex - r.index + 1} blocks` : '';
-    add('footer', `${headerNote}${spanNote} • ${blocks.length} blocks • ${r.headers.length} candidate headers`);
+    const spanNote = r.matchMode === 'multi-block' ? ` • spans ${r.endIndex - r.index + 1} paragraphs` : '';
+    add('footer', `${headerNote}${spanNote}`);
 
-    // E1 diagnostic controls: one-click JSON copy + inline debug view.
+    // Developer diagnostic controls (hidden by default for end users; click PAGELENS label to toggle).
     const controls = add('div', '', 'actions');
+    controls.hidden = true;
     const copyBtn = add('button', 'Copy E1 JSON', 'btn', controls);
     copyBtn.onclick = async () => {
       const ok = await copyText(JSON.stringify(snapshot, null, 2));
@@ -543,6 +546,15 @@
       };
       diagPre = add('pre', JSON.stringify(summary, null, 2));
       diagBtn.textContent = 'Hide Diagnostics';
+    };
+
+    brand.onclick = () => {
+      controls.hidden = !controls.hidden;
+      if (controls.hidden && diagPre) {
+        diagPre.remove();
+        diagPre = null;
+        diagBtn.textContent = 'Diagnostics';
+      }
     };
 
     popup.onclick = e => { if (e.composedPath()[0] === popup) close(); };

@@ -1,10 +1,23 @@
 {
   "manifest_version": 3,
-  "name": "PageLens Lab",
-  "description": "Preview NotebookLM citations on the original PDF page, verify numbers, and copy BibTeX.",
-  "version": "0.6.0",
-  "action": {"default_title": "Open the PageLens demo"},
-  "background": {"service_worker": "worker.js"},
+  "name": "PageLens",
+  "description": "Trace NotebookLM citations to the original PDF page, verify numbers, copy BibTeX, and open the source paper.",
+  "version": "1.0.0",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Open PageLens demo & quick guide",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
   "host_permissions": [
     "https://api.crossref.org/*",
     "https://api.openalex.org/*",
